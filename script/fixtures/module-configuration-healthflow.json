@@ -1,0 +1,24 @@
+[
+  {
+    "model": "core.moduleconfiguration",
+    "fields": {
+      "id": "9d48bf49-1c83-4ae0-aab6-3c88590c9c01",
+      "module": "insuree",
+      "version": "1",
+      "config": "{\"insuree_number_validator\": \"healthflow_be_egypt.validators.validate_egyptian_insuree_number\", \"insuree_number_max_length\": 14, \"insuree_number_min_length\": 14}",
+      "is_exposed": true,
+      "layer": "be"
+    }
+  },
+  {
+    "model": "core.moduleconfiguration",
+    "fields": {
+      "id": "d3d71e9e-07c7-4ee4-9b1f-966c95ea131d",
+      "module": "fe-core",
+      "version": "1",
+      "config": "{\"theme\": {\"direction\": \"rtl\", \"locale\": \"ar-EG\", \"applicationName\": \"HealthFlow Payer\", \"primaryColor\": \"#006273\", \"currency\": {\"code\": \"EGP\", \"symbol\": \"ج.م\", \"fractionDigits\": 2}}}",
+      "is_exposed": true,
+      "layer": "fe"
+    }
+  }
+]
