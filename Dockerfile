@@ -68,10 +68,13 @@ COPY ./openimis.json /openimis-be/openimis.json
 
 RUN python modules-requirements.py ../openimis.json > modules-requirements.txt && pip install -r modules-requirements.txt
 
-# Collect static assets and messages
+# Collect static assets and messages. HealthPay development images skip static collection because
+# the localized frontend is served by Nginx and some optional modules inspect the runtime database
+# during Django URL loading.
+ARG HEALTHPAY_SKIP_COLLECTSTATIC=true
 WORKDIR /openimis-be/openIMIS
 RUN NO_DATABASE=True python manage.py compilemessages -x zh_Hans --locale en
-RUN NO_DATABASE=True python manage.py collectstatic --clear --noinput
+RUN if [ "$HEALTHPAY_SKIP_COLLECTSTATIC" != "true" ]; then NO_DATABASE=True python manage.py collectstatic --clear --noinput; fi
 
 # Entrypoint
 ENTRYPOINT ["/bin/bash", "/openimis-be/script/entrypoint.sh"]
