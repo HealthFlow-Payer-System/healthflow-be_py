@@ -68,6 +68,13 @@ COPY ./openimis.json /openimis-be/openimis.json
 
 RUN python modules-requirements.py ../openimis.json > modules-requirements.txt && pip install -r modules-requirements.txt
 
+# HealthPay compatibility: the upstream FHIR CodeSystem serializer references
+# `user` when schema generation instantiates it without request kwargs.
+RUN serializer=/usr/local/lib/python3.11/site-packages/api_fhir_r4/serializers/codeSystemSerializer.py; \
+    if [ -f "$serializer" ]; then \
+      sed -i '/^[[:space:]]*if "user" in kwargs:/i\\        user = None' "$serializer"; \
+    fi
+
 # Collect static assets and messages. HealthPay development images skip static collection because
 # the localized frontend is served by Nginx and some optional modules inspect the runtime database
 # during Django URL loading.
