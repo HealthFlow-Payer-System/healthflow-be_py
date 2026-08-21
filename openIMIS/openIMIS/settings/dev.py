@@ -2,6 +2,15 @@
 import os
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# HealthPay development runs behind the HTTP-only dev endpoint until TLS is configured.
+# Keep production defaults unchanged; this override follows the original openIMIS dev intent.
+_hosts = [host.strip() for host in os.environ.get("HOSTS", "").split(",") if host.strip()]
+ALLOWED_HOSTS = _hosts or ["*"]
+GRAPHQL_JWT.update({
+    "JWT_COOKIE_SECURE": False,
+    "JWT_COOKIE_SAMESITE": "Lax",
+})
 # TODO To be check if CSRF can be activated back for dev
 # ALLOWED_HOSTS = ['*']
 # CSRF_TRUSTED_ORIGINS = [
